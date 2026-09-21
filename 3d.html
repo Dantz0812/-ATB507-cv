@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="张子艺的 3D 模型展示页面。" />
+    <title>3D模型 / ATB507</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .model-page { padding: 100px 0 150px; }
+      .model-intro { display: grid; grid-template-columns: 1fr .68fr; gap: 10%; align-items: end; margin-bottom: 68px; }
+      .model-intro h1 { max-width: 700px; margin-bottom: 30px; }
+      .model-intro h1 em { color: var(--gold); font-style: normal; }
+      .model-copy { max-width: 380px; color: var(--muted); font-size: .94rem; line-height: 1.75; }
+      .model-frame { position: relative; overflow: hidden; border: 1px solid var(--ink); background: var(--foreground); box-shadow: 16px 16px 0 var(--light-beige); }
+      .model-frame::before { position: absolute; z-index: 1; top: 18px; left: 20px; color: var(--beige); content: 'INTERACTIVE / 3D'; font-size: .62rem; font-weight: 700; letter-spacing: .12em; pointer-events: none; }
+      .model-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 560px; border: 0; }
+      .model-caption { display: flex; align-items: start; justify-content: space-between; gap: 30px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+      .model-caption h2 { font-size: clamp(2.6rem, 5vw, 5rem); }
+      .model-caption p { max-width: 330px; margin: 7px 0 0; color: var(--muted); font-size: .78rem; line-height: 1.7; text-align: right; }
+      .model-caption a { color: var(--light-brown); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 760px) {
+        .model-page { padding: 70px 0 100px; }
+        .model-intro { grid-template-columns: 1fr; gap: 30px; margin-bottom: 44px; }
+        .model-frame { box-shadow: 9px 9px 0 var(--light-beige); }
+        .model-frame iframe { min-height: 420px; }
+        .model-caption { display: block; }
+        .model-caption p { margin-top: 20px; text-align: left; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html#top" aria-label="回到首页"><span>CV</span><i>张子艺</i></a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="index.html#work">作品</a>
+          <a href="index.html#experience">经历</a>
+          <a href="index.html#about">关于</a>
+          <a href="app.html">App</a>
+          <a href="3d.html" aria-current="page">3D模型</a>
+        </nav>
+        <a class="header-contact" href="mailto:hello@zhangziyi.com">联系我 <span>↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">☰</button>
+      </header>
+
+      <main class="model-page">
+        <section class="model-intro" aria-labelledby="model-title">
+          <div>
+            <p class="eyebrow">06 / interactive object</p>
+            <h1 id="model-title">把想法，放进<br /><em>一个立体空间。</em></h1>
+          </div>
+          <p class="model-copy">一个可以被旋转、观察和重新理解的 3D 模型。保持好奇，从不同角度看待一件事。</p>
+        </section>
+
+        <section class="model-frame" aria-label="Suga 3d模型">
+          <div class="sketchfab-embed-wrapper">
+            <iframe title="Suga 3d模型" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/03e05a3b73fb44628886bfb715ff3b41/embed"></iframe>
+            <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;">
+              <a href="https://sketchfab.com/3d-models/suga-3d-03e05a3b73fb44628886bfb715ff3b41" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Suga 3d模型</a> by <a href="https://sketchfab.com/Dantz0812" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Dantz0812</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a>
+            </p>
+          </div>
+        </section>
+
+        <section class="model-caption">
+          <h2>Suga <em>3D</em></h2>
+          <p><a href="https://sketchfab.com/3d-models/suga-3d-03e05a3b73fb44628886bfb715ff3b41" target="_blank" rel="nofollow noopener">Suga 3d模型</a> by <a href="https://sketchfab.com/Dantz0812" target="_blank" rel="nofollow noopener">Dantz0812</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener">Sketchfab</a>。</p>
+        </section>
+      </main>
+
+      <footer class="site-footer"><span>© <span id="year"></span> ATB507</span><span>Designed & built with curiosity</span><a href="index.html#top">回到首页 ↑</a></footer>
+    </div>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.main-nav');
+      toggle.addEventListener('click', () => {
+        const isOpen = document.body.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', isOpen);
+      });
+      nav.addEventListener('click', () => document.body.classList.remove('menu-open'));
+    </script>
+  </body>
+</html>
