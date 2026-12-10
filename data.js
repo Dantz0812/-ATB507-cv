@@ -19,7 +19,6 @@ export const portfolio = {
   experience: [
     { period: '2026 - 现在', role: '香港岭南大学研究生', company: 'china / hongkong', detail: '就读ATB课程 包含科技、商业、艺术' },
     { period: '2025 - 2026', role: '英国桑得兰大学本科生', company: 'UK/sunderland', detail: '就读film and media' },
-    { period: '2022-2025', role: '珠海暨南大学', company: 'guangdong/ zhuhai', detail: '就读商业英语' },
   ],
   about: '我相信设计不是把东西变漂亮，而是让重要的事更容易被理解、更值得被使用。工作之外，我会拍照、逛旧书店，也会为下一顿饭认真研究很久。',
   skills: [
