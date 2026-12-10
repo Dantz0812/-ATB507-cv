@@ -140,3 +140,111 @@
     padding: 44px 0;
   }
 }
+
+.dice-game {
+  --table-scene: url("assets/liars-dice/street.jpg");
+  border: 1px solid var(--line);
+  background: #2d201a;
+}
+
+.dice-game-settings,
+.dice-game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+}
+
+.dice-game-controls[hidden] {
+  display: none;
+}
+
+.dice-game label {
+  display: grid;
+  gap: 5px;
+  font-size: .85rem;
+}
+
+.dice-game button,
+.dice-game select {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #b88461;
+  border-radius: 4px;
+  background: #35241a;
+  color: #fff2df;
+  font: inherit;
+}
+
+.dice-game button {
+  cursor: pointer;
+}
+
+.dice-game button:disabled,
+.dice-game select:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+#dice-start:not(:disabled),
+#dice-bid:not(:disabled) {
+  background: var(--gold);
+  color: #201612;
+  font-weight: 700;
+}
+
+.dice-game-table {
+  min-height: 220px;
+  padding: clamp(16px, 4vw, 40px);
+  background: linear-gradient(rgb(24 13 8 / 75%), rgb(24 13 8 / 80%)), var(--table-scene) center / cover;
+}
+
+#dice-round:empty,
+.dice-seats:empty {
+  display: none;
+}
+
+.dice-seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.dice-seats li {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: #2d201a;
+}
+
+.dice-hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.dice-hand span {
+  display: grid;
+  width: 24px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 4px;
+  background: #fff2df;
+  color: #35241a;
+  font-weight: 700;
+}
+
+.dice-rules {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+  line-height: 1.6;
+}
+
+.dice-rules summary {
+  width: fit-content;
+  color: var(--gold);
+  cursor: pointer;
+}

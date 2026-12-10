@@ -1,0 +1,161 @@
+const get = (id) => document.getElementById(`dice-${id}`);
+const playerSelect = get('players');
+const sceneSelect = get('scene');
+const start = get('start');
+const countSelect = get('count');
+const faceSelect = get('face');
+const bidButton = get('bid');
+const openButton = get('open');
+const splitButton = get('split');
+const counterButton = get('counter');
+const faces = [1, 2, 3, 4, 5, 6];
+const dicePerPlayer = 5;
+const name = (seat) => seat === 0 ? '你' : `电脑 ${seat}`;
+
+let hands = [];
+let penalties = [];
+let round = 0;
+let turn = 0;
+let call;
+let challenger;
+let loser;
+let phase = 'idle';
+let wild = true;
+let aiTimer;
+
+const minimum = () => hands.length + 1;
+const total = () => hands.length * dicePerPlayer;
+const canRaise = (count, face) =>
+  count >= minimum() && count <= total() &&
+  (!call || count > call.count || (count === call.count && face > call.face));
+const canChallenge = (seat) => phase === 'bid' && call && call.seat !== seat;
+const matches = (die, face) => die === face || (wild && die === 1);
+const describe = ({ count, face }) => `${count} 个 ${face} 点`;
+
+function render(message) {
+  if (message !== undefined) get('status').textContent = message;
+  get('round').textContent = `第 ${round} 轮 · ${wild ? '1 点百搭' : '1 点只算自身'}`;
+  get('seats').replaceChildren(...hands.map((hand, seat) => {
+    const item = document.createElement('li');
+    const visible = seat === 0 || phase === 'done';
+    const label = document.createElement('strong');
+    label.textContent = `${name(seat)} · ${penalties[seat] / 2} 杯`;
+    const dice = document.createElement('span');
+    dice.className = 'dice-hand';
+    for (const value of hand) {
+      const die = document.createElement('span');
+      die.textContent = visible ? value : '?';
+      die.setAttribute('aria-label', visible ? `${value} 点` : '未揭开的骰子');
+      dice.append(die);
+    }
+    item.append(label, dice);
+    return item;
+  }));
+  const humanTurn = phase === 'bid' && turn === 0;
+  const responding = phase === 'response' && turn === 0;
+  countSelect.disabled = faceSelect.disabled = !humanTurn;
+  bidButton.disabled = !humanTurn || !canRaise(Number(countSelect.value), Number(faceSelect.value));
+  openButton.disabled = !responding && !canChallenge(0);
+  splitButton.disabled = !canChallenge(0);
+  counterButton.disabled = !responding;
+  start.disabled = phase !== 'done';
+  start.textContent = phase === 'done' ? '下一轮' : '对局进行中';
+}
+
+function beginRound() {
+  if (phase !== 'idle' && phase !== 'done') return;
+  if (phase === 'idle') penalties = Array(Number(playerSelect.value)).fill(0);
+  clearTimeout(aiTimer);
+  playerSelect.disabled = true;
+  hands = penalties.map(() => Array.from({ length: dicePerPlayer }, () => 1 + Math.floor(Math.random() * 6)));
+  turn = loser ?? 0;
+  call = undefined;
+  wild = true;
+  phase = 'bid';
+  round++;
+  get('controls').hidden = false;
+  countSelect.replaceChildren(...Array.from({ length: total() - minimum() + 1 }, (_, i) => new Option(i + minimum())));
+  faceSelect.value = '2';
+  render(`${name(turn)}先叫点。`);
+  scheduleAi();
+}
+
+function raise(seat, count, face) {
+  if (phase !== 'bid' || turn !== seat || !canRaise(count, face)) return;
+  call = { seat, count, face };
+  if (face === 1) wild = false;
+  turn = (turn + 1) % hands.length;
+  if (face === 6) {
+    countSelect.value = String(Math.min(count + 1, total()));
+    faceSelect.value = count === total() ? '6' : '1';
+  } else {
+    countSelect.value = String(count);
+    faceSelect.value = String(face + 1);
+  }
+  render(`${name(seat)}叫了 ${describe(call)}。轮到${name(turn)}叫点。`);
+  scheduleAi();
+}
+
+function split(seat) {
+  if (!canChallenge(seat)) return;
+  challenger = seat;
+  turn = call.seat;
+  phase = 'response';
+  render(`${name(seat)}对 ${describe(call)} 劈盅。${name(turn)}可以开盅或反劈。`);
+  scheduleAi();
+}
+
+function settle(seat, multiplier) {
+  const responding = phase === 'response' && seat === turn;
+  if (multiplier === 1 ? !canChallenge(seat) : !responding) return;
+  clearTimeout(aiTimer);
+  const opponent = responding ? challenger : seat;
+  const actual = hands.flat().filter((die) => matches(die, call.face)).length;
+  const callerWins = actual >= call.count;
+  loser = callerWins ? opponent : call.seat;
+  const winner = callerWins ? call.seat : opponent;
+  penalties[loser] += multiplier;
+  phase = 'done';
+  render(`${name(seat)}${multiplier === 4 ? '反劈' : '开盅'}！叫点是 ${describe(call)}，实际有 ${actual} 个。${name(winner)}赢，${name(loser)}记 ${multiplier / 2} 杯。`);
+}
+
+function scheduleAi() {
+  clearTimeout(aiTimer);
+  if (turn === 0) return;
+  aiTimer = setTimeout(playAi, 850);
+}
+
+function playAi() {
+  const seat = turn;
+  const expected = (face) => hands[seat].filter((die) => matches(die, face)).length +
+    (total() - dicePerPlayer) * (wild && face !== 1 ? 2 : 1) / 6;
+
+  if (phase === 'response') {
+    settle(seat, expected(call.face) >= call.count + 0.5 && Math.random() < 0.65 ? 4 : 2);
+    return;
+  }
+
+  const candidates = faces.map((face) => {
+    const count = call ? call.count + Number(face <= call.face) : minimum();
+    return { count, face, score: expected(face) - count + Math.random() * 1.3 };
+  }).filter(({ count, face }) => canRaise(count, face));
+  candidates.sort((a, b) => b.score - a.score);
+  const excess = call ? call.count - expected(call.face) : 0;
+  if (!candidates.length || excess > 1.4 || (call && excess > -0.3 && Math.random() < 0.35)) {
+    if (excess > 1.4 && Math.random() < 0.55) split(seat);
+    else settle(seat, 1);
+    return;
+  }
+  raise(seat, candidates[0].count, candidates[0].face);
+}
+
+start.addEventListener('click', beginRound);
+bidButton.addEventListener('click', () => raise(0, Number(countSelect.value), Number(faceSelect.value)));
+openButton.addEventListener('click', () => settle(0, phase === 'response' ? 2 : 1));
+splitButton.addEventListener('click', () => split(0));
+counterButton.addEventListener('click', () => settle(0, 4));
+countSelect.addEventListener('change', () => render());
+faceSelect.addEventListener('change', () => render());
+sceneSelect.addEventListener('change', () => {
+  get('game').style.setProperty('--table-scene', `url("assets/liars-dice/${sceneSelect.value}.jpg")`);
+});
