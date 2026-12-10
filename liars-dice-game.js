@@ -2,6 +2,18 @@ const get = (id) => document.getElementById(`dice-${id}`);
 const playerSelect = get('players');
 const sceneSelect = get('scene');
 const start = get('start');
+const game = get('game');
+const seats = get('seats');
+const cupSelect = get('cup');
+const skinSelect = get('skin');
+const art = 'assets/liars-dice';
+const portraits = ['p0_linzhixia', 'p1_wenbailu', 'p2_chenqiao', 'p3_afeng', 'p4_zhoushu'];
+const positions = {
+  3: ['near', 'far-left', 'far-right'],
+  4: ['near', 'far-left', 'far-right', 'right'],
+  5: ['near', 'left', 'far-left', 'far-right', 'right'],
+};
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const countSelect = get('count');
 const faceSelect = get('face');
 const bidButton = get('bid');
@@ -22,6 +34,7 @@ let loser;
 let phase = 'idle';
 let wild = true;
 let aiTimer;
+let peeking = false;
 
 const minimum = () => hands.length + 1;
 const total = () => hands.length * dicePerPlayer;
@@ -35,22 +48,62 @@ const describe = ({ count, face }) => `${count} 个 ${face} 点`;
 function render(message) {
   if (message !== undefined) get('status').textContent = message;
   get('round').textContent = `第 ${round} 轮 · ${wild ? '1 点百搭' : '1 点只算自身'}`;
-  get('seats').replaceChildren(...hands.map((hand, seat) => {
+  game.dataset.phase = phase;
+  seats.replaceChildren(...hands.map((hand, seat) => {
     const item = document.createElement('li');
-    const visible = seat === 0 || phase === 'done';
-    const label = document.createElement('strong');
-    label.textContent = `${name(seat)} · ${penalties[seat] / 2} 杯`;
+    item.className = `dice-seat dice-seat--${positions[hands.length][seat]}`;
+    item.classList.toggle('is-turn', ['bid', 'response'].includes(phase) && seat === turn);
+    const visible = phase === 'done' || (seat === 0 && peeking);
+    item.classList.toggle('is-open', visible);
+
+    const label = document.createElement('div');
+    label.className = 'dice-player';
+    label.append(image(`avatars/${portraits[seat]}.png`, ''), document.createTextNode(`${name(seat)} · ${penalties[seat] / 2} 杯`));
+
+    const props = document.createElement('div');
+    props.className = 'dice-props';
+    const cup = document.createElement(seat === 0 ? 'button' : 'div');
+    cup.className = 'dice-cup';
+    if (seat === 0) {
+      cup.type = 'button';
+      cup.disabled = phase === 'shaking' || phase === 'done';
+      cup.setAttribute('aria-label', '查看或盖回自己的骰子');
+      cup.setAttribute('aria-pressed', String(visible));
+      cup.addEventListener('click', () => {
+        peeking = !peeking;
+        render();
+        seats.querySelector('button.dice-cup').focus();
+      });
+    }
+    cup.append(image(`cups/cup_${cupSelect.value}.png`, ''));
+    props.append(image('drink.png', '', 'dice-drink'), cup);
+
     const dice = document.createElement('span');
     dice.className = 'dice-hand';
-    for (const value of hand) {
-      const die = document.createElement('span');
-      die.textContent = visible ? value : '?';
-      die.setAttribute('aria-label', visible ? `${value} 点` : '未揭开的骰子');
-      dice.append(die);
+    if (visible) {
+      for (const value of hand) {
+        const die = image(`dice/style${skinSelect.value}/face_${value}.png`, `${value} 点`);
+        die.classList.toggle('is-match', phase === 'done' && matches(value, call.face));
+        dice.append(die);
+      }
     }
-    item.append(label, dice);
+    props.append(dice);
+    item.append(label, props);
     return item;
   }));
+  updateControls();
+}
+
+function image(path, alt, className = '') {
+  const img = document.createElement('img');
+  img.src = `${art}/${path}`;
+  img.alt = alt;
+  img.className = className;
+  img.draggable = false;
+  return img;
+}
+
+function updateControls() {
   const humanTurn = phase === 'bid' && turn === 0;
   const responding = phase === 'response' && turn === 0;
   countSelect.disabled = faceSelect.disabled = !humanTurn;
@@ -71,13 +124,18 @@ function beginRound() {
   turn = loser ?? 0;
   call = undefined;
   wild = true;
-  phase = 'bid';
+  phase = 'shaking';
+  peeking = false;
   round++;
   get('controls').hidden = false;
   countSelect.replaceChildren(...Array.from({ length: total() - minimum() + 1 }, (_, i) => new Option(i + minimum())));
   faceSelect.value = '2';
-  render(`${name(turn)}先叫点。`);
-  scheduleAi();
+  render('正在摇骰…');
+  setTimeout(() => {
+    phase = 'bid';
+    render(`${name(turn)}先叫点。点自己的骰盅可查看私骰。`);
+    scheduleAi();
+  }, reducedMotion.matches ? 0 : 700);
 }
 
 function raise(seat, count, face) {
@@ -154,8 +212,19 @@ bidButton.addEventListener('click', () => raise(0, Number(countSelect.value), Nu
 openButton.addEventListener('click', () => settle(0, phase === 'response' ? 2 : 1));
 splitButton.addEventListener('click', () => split(0));
 counterButton.addEventListener('click', () => settle(0, 4));
-countSelect.addEventListener('change', () => render());
-faceSelect.addEventListener('change', () => render());
+countSelect.addEventListener('change', updateControls);
+faceSelect.addEventListener('change', updateControls);
+cupSelect.addEventListener('change', () => {
+  for (const img of seats.querySelectorAll('.dice-cup img')) {
+    img.src = `${art}/cups/cup_${cupSelect.value}.png`;
+  }
+});
+skinSelect.addEventListener('change', () => {
+  for (const img of seats.querySelectorAll('.dice-hand img')) {
+    img.src = img.src.replace(/style[0-5]\//, `style${skinSelect.value}/`);
+  }
+});
 sceneSelect.addEventListener('change', () => {
-  get('game').style.setProperty('--table-scene', `url("assets/liars-dice/${sceneSelect.value}.jpg")`);
+  game.style.setProperty('--table-animated', `url("${art}/${sceneSelect.value}.webp")`);
+  game.style.setProperty('--table-still', `url("${art}/${sceneSelect.value}.jpg")`);
 });

@@ -142,7 +142,8 @@
 }
 
 .dice-game {
-  --table-scene: url("assets/liars-dice/street.jpg");
+  --table-animated: url("assets/liars-dice/street.webp");
+  --table-still: url("assets/liars-dice/street.jpg");
   border: 1px solid var(--line);
   background: #2d201a;
 }
@@ -195,9 +196,35 @@
 }
 
 .dice-game-table {
-  min-height: 220px;
-  padding: clamp(16px, 4vw, 40px);
-  background: linear-gradient(rgb(24 13 8 / 75%), rgb(24 13 8 / 80%)), var(--table-scene) center / cover;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  aspect-ratio: 912 / 420;
+  min-height: 430px;
+  overflow: hidden;
+  container-type: inline-size;
+  background: linear-gradient(to bottom, #17100dc9, transparent 32%, transparent 66%, #17100de6),
+    var(--table-animated) center / 100% 100% no-repeat;
+}
+
+.dice-hud {
+  z-index: 2;
+  align-self: start;
+  width: min(56%, 540px);
+  margin: 12px auto;
+  text-align: center;
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+}
+
+.dice-hud p {
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+#dice-round {
+  color: #ffda9d;
+  font-size: .78rem;
 }
 
 #dice-round:empty,
@@ -206,35 +233,194 @@
 }
 
 .dice-seats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
-  gap: 10px;
+  position: absolute;
+  inset: 0;
+  margin: 0;
   padding: 0;
   list-style: none;
+  pointer-events: none;
 }
 
-.dice-seats li {
-  padding: 12px;
-  border: 1px solid var(--line);
-  background: #2d201a;
+.dice-seat {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  left: var(--seat-x);
+  top: var(--seat-y);
+  width: max-content;
+  max-width: 34%;
+  transform: translateX(-50%);
+}
+
+.dice-seat--near { --seat-x: 50%; --seat-y: 47%; }
+.dice-seat--far-left { --seat-x: 27%; --seat-y: 16%; }
+.dice-seat--far-right { --seat-x: 73%; --seat-y: 16%; }
+.dice-seat--left { --seat-x: 12%; --seat-y: 43%; }
+.dice-seat--right { --seat-x: 88%; --seat-y: 43%; }
+
+.dice-player {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: #fff1d2;
+  font-size: clamp(.65rem, 1.5cqw, .86rem);
+  font-weight: 700;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000;
+}
+
+.dice-player img {
+  width: clamp(32px, 6.6cqw, 72px);
+  aspect-ratio: 1;
+  border: 2px solid #a87846;
+  border-radius: 50%;
+  background: #291913;
+  object-fit: cover;
+}
+
+.is-turn .dice-player img {
+  border-color: #ffdb8f;
+  box-shadow: 0 0 14px #ffbc5d;
+}
+
+.dice-props {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.dice-game .dice-cup {
+  z-index: 1;
+  display: block;
+  width: clamp(34px, 6.8cqw, 74px);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform-origin: 50% 88%;
+  transition: transform 260ms ease-out;
+}
+
+.dice-cup img {
+  display: block;
+  width: 100%;
+  height: clamp(46px, 9cqw, 98px);
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 4px 4px #0009);
+}
+
+button.dice-cup {
+  pointer-events: auto;
+}
+
+.dice-game button.dice-cup:disabled {
+  opacity: 1;
+}
+
+.dice-drink {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - clamp(37px, 7cqw, 75px));
+  width: clamp(20px, 4cqw, 42px);
+  height: clamp(27px, 6cqw, 59px);
+  object-fit: contain;
+  object-position: bottom;
 }
 
 .dice-hand {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 8px;
+  gap: 2px;
+  transform: translateX(-50%);
 }
 
-.dice-hand span {
-  display: grid;
-  width: 24px;
+.dice-hand img {
+  width: clamp(15px, 3cqw, 32px);
   aspect-ratio: 1;
-  place-items: center;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px #000);
+}
+
+.dice-hand img.is-match {
   border-radius: 4px;
-  background: #fff2df;
-  color: #35241a;
-  font-weight: 700;
+  outline: 1px solid #ffd779;
+  background: #ffc86c50;
+}
+
+.is-open .dice-cup {
+  transform: translate(28%, -48%) rotate(31deg);
+  animation: cup-lift 300ms ease-out both;
+}
+
+.is-open .dice-hand {
+  animation: dice-reveal 320ms 90ms ease-out both;
+}
+
+[data-phase="shaking"] .dice-cup {
+  animation: cup-shake 700ms ease-out both;
+}
+
+[data-phase="shaking"] .dice-seat:nth-child(even) .dice-cup {
+  animation-direction: reverse;
+}
+
+.dice-game-controls {
+  z-index: 2;
+  align-self: end;
+  justify-self: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+@keyframes cup-shake {
+  0%, 100% { transform: none; }
+  14%, 42%, 70% { transform: translate(-10%, -12%) rotate(-19deg); }
+  28%, 56%, 84% { transform: translate(10%, -20%) rotate(19deg); }
+}
+
+@keyframes cup-lift {
+  from { transform: none; }
+  to { transform: translate(28%, -48%) rotate(31deg); }
+}
+
+@keyframes dice-reveal {
+  from { opacity: 0; scale: .78; }
+  to { opacity: 1; scale: 1; }
+}
+
+@media (max-width: 600px) {
+  .dice-game-table {
+    aspect-ratio: auto;
+    min-height: 440px;
+    background-size: cover;
+  }
+
+  .dice-hud { width: 94%; }
+  .dice-seat--far-left { --seat-y: 22%; }
+  .dice-seat--far-right { --seat-y: 22%; }
+  .dice-seat--near { --seat-y: 52%; }
+  .dice-seat--left { --seat-x: 15%; --seat-y: 43%; }
+  .dice-seat--right { --seat-x: 85%; --seat-y: 43%; }
+  .dice-game-controls { gap: 6px; }
+  .dice-game-controls button,
+  .dice-game-controls select { padding: 5px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-game-table {
+    background-image: linear-gradient(to bottom, #17100dc9, transparent 32%, transparent 66%, #17100de6),
+      var(--table-still);
+  }
+
+  .dice-game-table .dice-cup,
+  .dice-game-table .dice-hand {
+    animation: none;
+    transition: none;
+  }
 }
 
 .dice-rules {

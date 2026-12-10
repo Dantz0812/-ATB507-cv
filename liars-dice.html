@@ -6,7 +6,7 @@
     <meta name="description" content="张子艺的个人作品《大话骰》，一款以大排档夜生活为灵感的 骰子游戏，可在网页直接对局。" />
     <title>大话骰 / ATB507</title>
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="liars-dice.css" />
+    <link rel="stylesheet" href="liars-dice.css?v=2" />
   </head>
   <body class="dice-page" id="top">
     <header class="site-header">
@@ -44,26 +44,34 @@
             <label>场景 <select id="dice-scene">
               <option value="street">大排档</option><option value="ktv">KTV</option><option value="bar">酒吧</option><option value="bbq">天台 BBQ</option><option value="club">高端会所</option>
             </select></label>
+            <label>骰盅 <select id="dice-cup">
+              <option value="0">传统黑金</option><option value="1">复古竹木</option><option value="2">朋克金属</option><option value="3">霓虹赛博</option><option value="4">至尊</option>
+            </select></label>
+            <label>骰子 <select id="dice-skin">
+              <option value="0">市井旧骨</option><option value="1">冰镇汽水</option><option value="2">夜市霓虹</option><option value="3">市井烤火</option><option value="4">招财金龙</option><option value="5">翡翠玉石</option>
+            </select></label>
             <button id="dice-start" type="button">开始对局</button>
           </div>
           <div class="dice-game-table">
-            <p id="dice-round"></p>
-            <p id="dice-status" role="status" aria-atomic="true">选好人数和场景，就可以开局。</p>
+            <div class="dice-hud">
+              <p id="dice-round"></p>
+              <p id="dice-status" role="status" aria-atomic="true">选好桌面配置，就可以开局。</p>
+            </div>
             <ul id="dice-seats" class="dice-seats" aria-label="桌上玩家"></ul>
-          </div>
-          <div id="dice-controls" class="dice-game-controls" hidden>
-            <label>数量 <select id="dice-count"></select></label>
-            <label>点数 <select id="dice-face">
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
-            </select></label>
-            <button id="dice-bid" type="button">叫点</button>
-            <button id="dice-open" type="button">开盅</button>
-            <button id="dice-split" type="button">劈盅</button>
-            <button id="dice-counter" type="button">反劈</button>
+            <div id="dice-controls" class="dice-game-controls" hidden>
+              <label>数量 <select id="dice-count"></select></label>
+              <label>点数 <select id="dice-face">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+              </select></label>
+              <button id="dice-bid" type="button">叫点</button>
+              <button id="dice-open" type="button">开盅</button>
+              <button id="dice-split" type="button">劈盅 ×2</button>
+              <button id="dice-counter" type="button">反劈 ×4</button>
+            </div>
           </div>
           <details class="dice-rules">
             <summary>怎么玩</summary>
-            <p>每人五颗骰。首叫至少比人数多一颗，以后加数量，或在数量相同的情况下加点数。1 点起初可以当作任意点数，叫过 1 点后只算 1 点。</p>
+            <p>点击自己的骰盅可以查看或盖回私骰。每人五颗骰。首叫至少比人数多一颗，以后加数量，或在数量相同的情况下加点数。1 点起初可以当作任意点数，叫过 1 点后只算 1 点。</p>
             <p>别人叫点后可以开盅或劈盅。开盅后，如果实际数量达到叫的数量，叫点者赢，否则挑战者赢。劈盅后，叫点者可以开盅或反劈。输家分别记 0.5、1 或 2 杯，并在下一轮先叫。</p>
           </details>
         </div>
@@ -81,6 +89,6 @@
       </section>
     </main>
     <footer class="site-footer"><span>ATB507 / 张子艺</span><a class="dice-link" href="#top">回到顶部 ↑</a></footer>
-    <script type="module" src="liars-dice-game.js"></script>
+    <script type="module" src="liars-dice-game.js?v=2"></script>
   </body>
 </html>
