@@ -1,8 +1,8 @@
 .profile-layout {
   display: grid;
-  grid-template-columns: minmax(160px, .8fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(24px, 6vw, 80px);
+  gap: clamp(20px, 4vw, 54px);
 }
 .file-tabs { display: flex; gap: 6px; border-bottom: 1px solid #55534f; }
 .file-tabs button { border-radius: 8px 8px 0 0; border-bottom: 0; }
@@ -25,21 +25,14 @@
 
 .portrait-model {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  min-width: 0;
   margin: 0;
-  border: 1px solid #514943;
-  border-radius: 14px;
-  background:
-    radial-gradient(ellipse at 50% 53%, #ab67492e, transparent 70%),
-    radial-gradient(circle, #eee3d633 .65px, transparent 1px) 0 0 / 15px 15px,
-    #252322;
 }
 .portrait-model model-viewer {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  max-height: 500px;
+  height: clamp(370px, 65vw, 700px);
+  background: transparent;
   --poster-color: transparent;
 }
 .model-status, .model-playback {
@@ -49,3 +42,7 @@
 }
 .model-status { color: #ccc4bb; font-size: .85rem; }
 .model-playback { font-size: .8rem; }
+
+@media (max-width: 640px) {
+  .portrait-model model-viewer { height: clamp(370px, 132vw, 525px); }
+}
