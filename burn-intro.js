@@ -148,7 +148,6 @@
     frame = requestAnimationFrame(draw);
   }
 
-  document.getElementById('replay').addEventListener('click', play);
   if (!motion.matches && (!location.hash || location.hash === '#top')) {
     resize();
     canvas.hidden = false;

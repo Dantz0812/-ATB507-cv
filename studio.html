@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作品与经历 · 张子艺</title>
+<link rel="stylesheet" href="home.css?v=dots1">
+</head><body>
+<main class="studio"><a href="index.html">← 返回吊牌</a>
+<section id="work"><h2>作品</h2><a href="liars-dice.html">大话骰 <span>进入游戏 ↗</span></a><a href="3d.html">Suga 3D <span>查看模型 ↗</span></a><a href="app.html">App <span>查看项目 ↗</span></a></section>
+<section id="experience"><h2>个人经历</h2><div id="timeline"></div></section>
+</main>
+<script type="module">
+import { portfolio } from './data.js';
+for (const item of portfolio.experience) {
+  const row = document.createElement('article');
+  for (const [tag, value] of [['small',item.period],['h3',item.role],['p',item.company],['p',item.detail]]) {
+    const el = document.createElement(tag);
+    el.textContent = value;
+    row.append(el);
+  }
+  document.querySelector('#timeline').append(row);
+}
+</script></body></html>
