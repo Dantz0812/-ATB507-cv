@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="home.css?v=studio4">
 <link rel="stylesheet" href="page-motion.css?v=about3">
 <link rel="stylesheet" href="about.css">
-<link rel="stylesheet" href="journey.css?v=scroll2">
+<link rel="stylesheet" href="journey.css?v=plane3">
 </head><body>
 <canvas aria-hidden="true" class="page-dots stage-dots"></canvas>
 <header class="studio-header">
@@ -49,9 +49,14 @@
       </g>
       <g stroke="#f2e3d8" fill="none"><path d="M677 337l-32 27h-16"/><path d="M681 339l21 -27h16"/><path d="M103 116l-14 -26"/></g>
       <g class="map-label"><text x="64" y="82">桑德兰</text><text x="622" y="374" text-anchor="end">广东中山</text><text x="721" y="316">香港</text></g>
-      <path id="journey-plane" aria-hidden="true" transform="translate(677 337) rotate(-126)"
-        fill="#ffcfaa" stroke="#292521" stroke-width="1.4" stroke-linejoin="round"
+      <g id="journey-plane" aria-hidden="true" transform="translate(677 337) rotate(-126)">
+        <g id="plane-symbol">
+        <circle r="20" fill="#231b18" stroke="#ff9860" stroke-width="1.5"/>
+        <path
+        fill="#fff2d8" stroke="#fff2d8" stroke-width="1.4" stroke-linejoin="round"
         d="M16 0 Q15 -2 9 -2 L4 -2 L-4 -13 L-7 -13 L-3 -2 L-10 -1.5 L-14 -6 L-16 -6 L-14 0 L-16 6 L-14 6 L-10 1.5 L-3 2 L-7 13 L-4 13 L4 2 L9 2 Q15 2 16 0Z"/>
+        </g>
+      </g>
     </svg>
     <p class="journey-route">广东中山 → 英国桑德兰 → 香港</p>
   </figure>
@@ -123,6 +128,12 @@ const map = track.querySelector('.journey');
 const outward = map.querySelector('.outward');
 const returning = map.querySelector('.returning');
 const plane = map.querySelector('#journey-plane');
+const symbol = map.querySelector('#plane-symbol');
+function sizePlane() {
+  const matrix = outward.getScreenCTM();
+  if (matrix && matrix.a > 0) symbol.setAttribute('transform', `scale(${.86 / matrix.a})`);
+}
+new ResizeObserver(sizePlane).observe(plane.ownerSVGElement);
 function positionPlane(path, fraction) {
   const length = path.getTotalLength();
   const distance = length * fraction;

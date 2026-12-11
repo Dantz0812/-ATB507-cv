@@ -9,7 +9,7 @@
 .journey-atlas svg {display:block;width:100%;height:auto}
 .map-label {fill:#fff4e9;font:600 22px system-ui;paint-order:stroke;stroke:#272826;stroke-width:5px;stroke-linejoin:round}
 .journey-route {margin:0;padding:10px 16px;border-top:1px solid #494640}
-.journey-scroll {position:relative;padding-bottom:180vh}
+.journey-scroll {position:relative;height:calc(100svh + 180vh)}
 .journey-scroll .journey {position:sticky;top:0;min-height:100svh;align-content:center;margin-bottom:0}
 .journey-atlas svg {max-height:58svh}
 .leg {stroke-linecap:butt}
