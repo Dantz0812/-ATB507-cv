@@ -17,8 +17,8 @@ export const portfolio = {
     { title: 'Open Table', type: '服务设计', year: '2022', tag: 'Case study', description: '重新思考一张桌子如何承载更多真实交流。', categories: ['全部', '产品'], className: 'project-table', index: '04' },
   ],
   experience: [
-    { period: '2026 - 现在', role: '香港岭南大学研究生', company: 'china / hongkong', detail: '就读ATB课程 包含科技、商业、艺术' },
-    { period: '2022 - 2026', role: '英国桑德兰大学本科生', company: 'UK/sunderland', detail: '就读film and media' },
+    { period: '2026 - 现在', role: '香港岭南大学研究生', company: 'CHINA / HONGKONG', detail: '就读ATB课程 包含科技、商业、艺术' },
+    { period: '2022 - 2026', role: '英国桑德兰大学本科生', company: 'UK/SUNDERLAND', detail: '就读FILM AND MEDIA' },
   ],
   about: '我相信设计不是把东西变漂亮，而是让重要的事更容易被理解、更值得被使用。工作之外，我会拍照、逛旧书店，也会为下一顿饭认真研究很久。',
   skills: [

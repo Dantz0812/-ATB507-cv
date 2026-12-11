@@ -45,3 +45,20 @@
   .profile-layout { grid-template-columns: 1fr; gap: 22px; }
   .portrait { width: min(55vw,230px); }
 }
+
+.portrait-model {
+  background: radial-gradient(ellipse at 50% 38%, #4b4640, #232222 74%);
+}
+.portrait-model model-viewer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  --poster-color: transparent;
+}
+.portrait-model img[slot="poster"] {
+  height: 100%;
+  object-fit: cover;
+}
+.portrait-model::after {
+  display: none;
+}

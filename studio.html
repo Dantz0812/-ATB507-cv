@@ -4,7 +4,7 @@
 <title>关于 · 张子艺</title>
 <link rel="stylesheet" href="home.css?v=studio4">
 <link rel="stylesheet" href="page-motion.css?v=about3">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="about.css?v=portrait3d">
 <link rel="stylesheet" href="journey.css?v=plane3">
 <link rel="stylesheet" href="work.css">
 </head><body>
@@ -18,7 +18,13 @@
 <main class="studio">
 <section id="about">
   <div class="profile-layout">
-    <figure class="portrait"><img src="assets/portrait.jpg" alt="张子艺的个人照片" width="1280" height="1642"></figure>
+    <figure class="portrait portrait-model">
+      <model-viewer src="assets/portrait-model.glb" poster="assets/portrait.jpg"
+        alt="张子艺的 3D 人像" camera-controls disable-pan touch-action="pan-y"
+        interaction-prompt="none" shadow-intensity="0.45">
+        <img slot="poster" src="assets/portrait.jpg" alt="张子艺的个人照片" width="1280" height="1642">
+      </model-viewer>
+    </figure>
     <div class="profile-file">
       <h2>张子艺</h2>
       <div class="file-tabs" role="tablist" aria-label="关于张子艺">
@@ -86,7 +92,8 @@
 <section id="contact" hidden><h2>联系我</h2><p id="contact-note"></p><a id="email"></a> <button type="button" id="copy">复制邮箱</button><p role="status" id="copy-status"></p></section>
 </main>
 <script type="module">
-import { portfolio } from './data.js?v=sunderland';
+import { portfolio } from './data.js?v=experience-uppercase';
+let viewerRequested = false;
 const links = [...document.querySelectorAll('.studio-header nav a')];
 function showSection() {
   const active = links.find(link => link.hash === location.hash) || links[0];
@@ -94,6 +101,11 @@ function showSection() {
     document.querySelector(link.hash).hidden = link !== active;
     if (link === active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
+  }
+  if (active.hash === '#about' && !viewerRequested) {
+    viewerRequested = true;
+    import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js')
+      .catch(() => { viewerRequested = false; });
   }
   document.querySelector('#location').textContent = '/ ' + active.textContent;
   document.title = active.textContent + ' · 张子艺';
