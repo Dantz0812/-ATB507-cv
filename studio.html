@@ -4,7 +4,7 @@
 <title>关于 · 张子艺</title>
 <link rel="stylesheet" href="home.css?v=studio4">
 <link rel="stylesheet" href="page-motion.css?v=about3">
-<link rel="stylesheet" href="about.css?v=portrait3d">
+<link rel="stylesheet" href="about.css?v=character1">
 <link rel="stylesheet" href="journey.css?v=plane3">
 <link rel="stylesheet" href="work.css">
 </head><body>
@@ -18,12 +18,12 @@
 <main class="studio">
 <section id="about">
   <div class="profile-layout">
-    <figure class="portrait portrait-model">
-      <model-viewer src="assets/portrait-model.glb" poster="assets/portrait.jpg"
-        alt="张子艺的 3D 人像" camera-controls disable-pan touch-action="pan-y"
-        interaction-prompt="none" shadow-intensity="0.45">
-        <img slot="poster" src="assets/portrait.jpg" alt="张子艺的个人照片" width="1280" height="1642">
-      </model-viewer>
+    <figure class="portrait-model">
+      <model-viewer src="assets/about-character.glb" alt="张子艺的 3D 角色连击动画"
+        camera-controls disable-pan touch-action="pan-y" camera-orbit="0deg 77deg auto"
+        interaction-prompt="none" shadow-intensity="0.4" exposure="0.9"></model-viewer>
+      <figcaption class="model-status" role="status">正在加载 3D 角色…</figcaption>
+      <button class="model-playback" type="button" hidden>暂停动画</button>
     </figure>
     <div class="profile-file">
       <h2>张子艺</h2>
@@ -94,6 +94,24 @@
 <script type="module">
 import { portfolio } from './data.js?v=experience-uppercase';
 let viewerRequested = false;
+const character = document.querySelector('.portrait-model model-viewer');
+const modelStatus = document.querySelector('.model-status');
+const playback = document.querySelector('.model-playback');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+character.addEventListener('load', () => {
+  modelStatus.hidden = true;
+  playback.hidden = false;
+  if (!reducedMotion.matches) character.play();
+  playback.textContent = character.paused ? '播放动画' : '暂停动画';
+});
+character.addEventListener('error', () => {
+  modelStatus.textContent = '3D 角色加载失败，请刷新页面重试。';
+});
+playback.addEventListener('click', () => {
+  if (character.paused) character.play();
+  else character.pause();
+  playback.textContent = character.paused ? '播放动画' : '暂停动画';
+});
 const links = [...document.querySelectorAll('.studio-header nav a')];
 function showSection() {
   const active = links.find(link => link.hash === location.hash) || links[0];
@@ -105,7 +123,10 @@ function showSection() {
   if (active.hash === '#about' && !viewerRequested) {
     viewerRequested = true;
     import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js')
-      .catch(() => { viewerRequested = false; });
+      .catch(() => {
+        viewerRequested = false;
+        modelStatus.textContent = '3D 查看器加载失败，请刷新页面重试。';
+      });
   }
   document.querySelector('#location').textContent = '/ ' + active.textContent;
   document.title = active.textContent + ' · 张子艺';
