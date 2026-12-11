@@ -28,3 +28,6 @@ body > canvas.page-dots {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0s; }
 }
+
+body:has(.studio-header) > canvas.page-dots { z-index: 0; }
+.studio { position: relative; z-index: 1; }
