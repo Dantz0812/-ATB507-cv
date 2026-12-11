@@ -151,6 +151,7 @@ function raise(seat, count, face) {
     faceSelect.value = String(face + 1);
   }
   render(`${name(seat)}叫了 ${describe(call)}。轮到${name(turn)}叫点。`);
+  speak(seat, `count_${count}`, `face_${face}`);
   scheduleAi();
 }
 
@@ -160,6 +161,7 @@ function split(seat) {
   turn = call.seat;
   phase = 'response';
   render(`${name(seat)}对 ${describe(call)} 劈盅。${name(turn)}可以开盅或反劈。`);
+  speak(seat, 'split_1');
   scheduleAi();
 }
 
@@ -174,6 +176,8 @@ function settle(seat, multiplier) {
   const winner = callerWins ? call.seat : opponent;
   penalties[loser] += multiplier;
   phase = 'done';
+  const cue = multiplier === 4 ? 'counterSplit_1' : responding ? 'acceptSplit_1' : 'challenge_1';
+  speak(seat, cue);
   render(`${name(seat)}${multiplier === 4 ? '反劈' : '开盅'}！叫点是 ${describe(call)}，实际有 ${actual} 个。${name(winner)}赢，${name(loser)}记 ${multiplier / 2} 杯。`);
 }
 
@@ -209,7 +213,73 @@ function playAi() {
 
 const music = get('music');
 const sound = get('sound');
+music.volume = 0.4;
 let started = false;
+let voiceContext;
+let clipIndex;
+let voiceRequest = 0;
+const voiceBuffers = new Map();
+let activeSpeech = [];
+
+function stopSpeech() {
+  voiceRequest++;
+  for (const source of activeSpeech) source.stop();
+  activeSpeech = [];
+}
+
+function loadVoice(seat) {
+  if (!voiceBuffers.has(seat)) {
+    const buffer = fetch(`${art}/voices/${seat}.wav`)
+      .then(response => {
+        if (!response.ok) throw new Error('Could not load voice');
+        return response.arrayBuffer();
+      })
+      .then(bytes => voiceContext.decodeAudioData(bytes))
+      .catch(error => {
+        voiceBuffers.delete(seat);
+        throw error;
+      });
+    voiceBuffers.set(seat, buffer);
+  }
+  return voiceBuffers.get(seat);
+}
+
+function prepareVoices() {
+  if (!window.AudioContext) return;
+  voiceContext ??= new AudioContext();
+  voiceContext.resume().catch(() => {});
+  clipIndex ??= fetch(`${art}/voices/clips.json`).then(response => response.json());
+  clipIndex.catch(() => { clipIndex = undefined; });
+  for (let seat = 0; seat < Number(playerSelect.value); seat++) {
+    loadVoice(seat).catch(() => {});
+  }
+}
+
+async function speak(seat, ...cues) {
+  if (music.muted || !voiceContext) return;
+  stopSpeech();
+  const request = voiceRequest;
+  try {
+    const [index, buffer] = await Promise.all([clipIndex, loadVoice(seat)]);
+    if (request !== voiceRequest || music.muted) return;
+    let when = voiceContext.currentTime;
+    for (const cue of cues) {
+      const [offset, duration] = index[seat][cue];
+      const source = voiceContext.createBufferSource();
+      source.buffer = buffer;
+      source.connect(voiceContext.destination);
+      source.addEventListener('ended', () => {
+        activeSpeech = activeSpeech.filter(item => item !== source);
+        source.disconnect();
+      });
+      source.start(when, offset, duration);
+      activeSpeech.push(source);
+      when += duration;
+    }
+  } catch {
+    // Gameplay remains available when audio is unavailable.
+  }
+}
 
 function playMusic() {
   if (!music.muted && music.paused) music.play().catch(() => {});
@@ -218,12 +288,18 @@ function playMusic() {
 sound.addEventListener('click', () => {
   music.muted = !music.muted;
   sound.setAttribute('aria-pressed', String(music.muted));
-  if (started) playMusic();
+  if (music.muted) stopSpeech();
+  else if (started) {
+    playMusic();
+    prepareVoices();
+  }
 });
 
 start.addEventListener('click', () => {
   started = true;
+  stopSpeech();
   playMusic();
+  if (!music.muted) prepareVoices();
   beginRound();
 });
 bidButton.addEventListener('click', () => raise(0, Number(countSelect.value), Number(faceSelect.value)));

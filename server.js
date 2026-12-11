@@ -15,6 +15,7 @@ const contentTypes = {
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
+  '.wav': 'audio/wav',
   '.webp': 'image/webp',
   '.m4a': 'audio/mp4',
   '.md': 'text/plain; charset=utf-8',
