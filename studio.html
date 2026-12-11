@@ -1,15 +1,53 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>作品与经历 · 张子艺</title>
-<link rel="stylesheet" href="home.css?v=dots1">
+<title>关于 · 张子艺</title>
+<link rel="stylesheet" href="home.css?v=studio4">
 </head><body>
-<main class="studio"><a href="index.html">← 返回吊牌</a>
-<section id="work"><h2>作品</h2><a href="liars-dice.html">大话骰 <span>进入游戏 ↗</span></a><a href="3d.html">Suga 3D <span>查看模型 ↗</span></a><a href="app.html">App <span>查看项目 ↗</span></a></section>
-<section id="experience"><h2>个人经历</h2><div id="timeline"></div></section>
+<header class="studio-header">
+  <a href="index.html" aria-label="返回吊牌首页">ZY <span id="location">/ 关于</span></a>
+  <nav aria-label="内容导航">
+    <a href="#about" aria-current="page">关于</a><a href="#experience">经历</a><a href="#work">作品</a><a href="#contact">联系我</a>
+  </nav>
+</header>
+<main class="studio">
+<section id="about"><h2>张子艺</h2><p>香港岭南大学 ATB 课程研究生</p><p id="intro"></p><p id="about-copy"></p></section>
+<section id="work" hidden><h2>作品</h2><a href="liars-dice.html">大话骰 <span>进入游戏 ↗</span></a><a href="3d.html">Suga 3D <span>查看模型 ↗</span></a><a href="app.html">App <span>查看项目 ↗</span></a></section>
+<section id="experience" hidden><h2>个人经历</h2><div id="timeline"></div></section>
+<section id="contact" hidden><h2>联系我</h2><p id="contact-note"></p><a id="email"></a> <button type="button" id="copy">复制邮箱</button><p role="status" id="copy-status"></p></section>
 </main>
 <script type="module">
 import { portfolio } from './data.js';
+const links = [...document.querySelectorAll('.studio-header nav a')];
+function showSection() {
+  const active = links.find(link => link.hash === location.hash) || links[0];
+  for (const link of links) {
+    document.querySelector(link.hash).hidden = link !== active;
+    if (link === active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.querySelector('#location').textContent = '/ ' + active.textContent;
+  document.title = active.textContent + ' · 张子艺';
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showSection);
+showSection();
+const { profile } = portfolio;
+document.querySelector('#intro').textContent = profile.intro;
+document.querySelector('#about-copy').textContent = portfolio.about;
+document.querySelector('#contact-note').textContent = profile.contactNote;
+const email = document.querySelector('#email');
+email.textContent = profile.email;
+email.href = 'mailto:' + profile.email;
+document.querySelector('#copy').addEventListener('click', async () => {
+  const status = document.querySelector('#copy-status');
+  try {
+    await navigator.clipboard.writeText(profile.email);
+    status.textContent = '已复制邮箱';
+  } catch {
+    status.textContent = '请选中邮箱地址复制';
+  }
+});
 for (const item of portfolio.experience) {
   const row = document.createElement('article');
   for (const [tag, value] of [['small',item.period],['h3',item.role],['p',item.company],['p',item.detail]]) {
