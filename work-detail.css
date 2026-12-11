@@ -1,0 +1,92 @@
+.work-detail {
+  --background: #202020;
+  --foreground: #edece5;
+  --gold: #ffb68a;
+  --beige: #f7e5d8;
+  --light-beige: #312b27;
+  --light-brown: var(--gold);
+  --panel: #292725;
+  --paper: var(--background);
+  --ink: #514943;
+  --line: var(--ink);
+  --muted: #ccc4bb;
+  background: var(--background);
+  color: var(--foreground);
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+}
+
+.work-detail .site-header {
+  background: transparent;
+  border-bottom-color: var(--line);
+  backdrop-filter: none;
+}
+
+.work-detail .brand {
+  font-family: inherit;
+  letter-spacing: -.04em;
+  text-transform: none;
+}
+
+.work-detail .site-footer,
+.work-detail .dice-overview p {
+  color: var(--muted);
+}
+
+.work-detail .model-frame {
+  background: var(--panel);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.work-detail .model-credit {
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.work-detail .model-credit-link,
+.work-detail .site-footer a {
+  color: var(--gold);
+}
+
+.work-detail .dice-hero,
+.work-detail .dice-game,
+.work-detail .dice-gallery figure {
+  background: var(--panel);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.work-detail .dice-hero::after {
+  background: linear-gradient(0deg, #202020f2, #2020201f 85%);
+}
+
+.work-detail .dice-title p {
+  color: var(--beige);
+}
+
+.work-detail .dice-game button:not(.dice-cup),
+.work-detail .dice-game select,
+.work-detail .dice-seat {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--foreground);
+}
+
+.work-detail #dice-start:not(:disabled),
+.work-detail #dice-bid:not(:disabled) {
+  background: var(--gold);
+  color: var(--background);
+}
+
+.work-detail .dice-game-table {
+  background-image: linear-gradient(to bottom, #202020cc, transparent 32%, transparent 66%, #202020ef), var(--table-animated);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-detail .dice-game-table {
+    background-image: linear-gradient(to bottom, #202020cc, transparent 32%, transparent 66%, #202020ef), var(--table-still);
+  }
+}

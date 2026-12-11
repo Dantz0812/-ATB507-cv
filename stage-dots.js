@@ -4,7 +4,6 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const light = stage.querySelector('.model-page');
   const studio = Boolean(stage.querySelector('.studio-header'));
   const pointerSurface = studio ? window : stage;
   const isBackground = target => !target.closest('a, button, input, select, textarea, iframe, .pendulum, .dice-game');
@@ -31,7 +30,7 @@
       const radius = point.wave ? age * 0.36 : 0;
       const spread = point.wave ? 19 : (studio ? 62 : 42);
       const reach = radius + spread;
-      ctx.fillStyle = light ? '#796249' : (point.wave ? '#ffedd9' : '#cfcec9');
+      ctx.fillStyle = point.wave ? '#ffedd9' : '#cfcec9';
       for (let x = Math.max(pitch / 2, Math.ceil((point.x - reach) / pitch - .5) * pitch + pitch / 2); x <= Math.min(width, point.x + reach); x += pitch) {
         for (let y = Math.max(pitch / 2, Math.ceil((point.y - reach) / pitch - .5) * pitch + pitch / 2); y <= Math.min(height, point.y + reach); y += pitch) {
           const distance = Math.hypot(x - point.x, y - point.y);
