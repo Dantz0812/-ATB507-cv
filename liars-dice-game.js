@@ -207,7 +207,25 @@ function playAi() {
   raise(seat, candidates[0].count, candidates[0].face);
 }
 
-start.addEventListener('click', beginRound);
+const music = get('music');
+const sound = get('sound');
+let started = false;
+
+function playMusic() {
+  if (!music.muted && music.paused) music.play().catch(() => {});
+}
+
+sound.addEventListener('click', () => {
+  music.muted = !music.muted;
+  sound.setAttribute('aria-pressed', String(music.muted));
+  if (started) playMusic();
+});
+
+start.addEventListener('click', () => {
+  started = true;
+  playMusic();
+  beginRound();
+});
 bidButton.addEventListener('click', () => raise(0, Number(countSelect.value), Number(faceSelect.value)));
 openButton.addEventListener('click', () => settle(0, phase === 'response' ? 2 : 1));
 splitButton.addEventListener('click', () => split(0));

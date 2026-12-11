@@ -54,6 +54,8 @@
               <option value="0">市井旧骨</option><option value="1">冰镇汽水</option><option value="2">夜市霓虹</option><option value="3">市井烤火</option><option value="4">招财金龙</option><option value="5">翡翠玉石</option>
             </select></label>
             <button id="dice-start" type="button">开始对局</button>
+            <button id="dice-sound" type="button" aria-pressed="false">静音配乐</button>
+            <audio id="dice-music" src="assets/liars-dice/night-market.m4a" preload="none" loop></audio>
           </div>
           <div class="dice-game-table">
             <div class="dice-hud">
@@ -103,7 +105,7 @@
       </section>
     </main>
     <footer class="site-footer"><span>ATB507 / 张子艺</span><a class="dice-link" href="#top">回到顶部 ↑</a></footer>
-    <script type="module" src="liars-dice-game.js?v=2"></script>
+    <script type="module" src="liars-dice-game.js?v=3"></script>
   <script src="stage-dots.js?v=site2"></script>
 </body>
 </html>

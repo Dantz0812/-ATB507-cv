@@ -16,6 +16,7 @@ const contentTypes = {
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.m4a': 'audio/mp4',
   '.md': 'text/plain; charset=utf-8',
 };
 
