@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="home.css?v=studio4">
 <link rel="stylesheet" href="page-motion.css?v=about3">
 <link rel="stylesheet" href="about.css">
-<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="journey.css?v=scroll2">
 </head><body>
 <canvas aria-hidden="true" class="page-dots stage-dots"></canvas>
 <header class="studio-header">
@@ -33,31 +33,31 @@
 </section>
 <section id="work" hidden><h2>作品</h2><a href="liars-dice.html">大话骰 <span>进入游戏 ↗</span></a><a href="3d.html">Suga 3D <span>查看模型 ↗</span></a></section>
 <section id="experience" hidden><h2>个人经历</h2>
-<div class="journey">
-  <div class="journey-years" role="group" aria-label="选择年份"><button type="button" data-year="2022" aria-pressed="false">2022</button><button type="button" data-year="2023" aria-pressed="false">2023</button><button type="button" data-year="2024" aria-pressed="false">2024</button><button type="button" data-year="2025" aria-pressed="false">2025</button><button type="button" data-year="2026" aria-pressed="true">2026</button></div>
-  <figure class="journey-atlas" data-stop="2">
-    <figcaption><strong id="journey-year">2026</strong><span id="journey-city" aria-live="polite">香港</span></figcaption>
-    <svg viewBox="0 0 840 430" role="img" aria-label="欧亚路线，从广东中山到英国桑得兰，再到香港">
+<div class="journey-scroll"><div class="journey">
+  <div class="journey-years" role="group" aria-label="选择年份"><button type="button" data-year="2022" aria-pressed="true">2022</button><button type="button" data-year="2023" aria-pressed="false">2023</button><button type="button" data-year="2024" aria-pressed="false">2024</button><button type="button" data-year="2025" aria-pressed="false">2025</button><button type="button" data-year="2026" aria-pressed="false">2026</button></div>
+  <figure class="journey-atlas">
+    <figcaption><strong id="journey-year">2022</strong><span id="journey-city" aria-live="polite">中山出发 · 赴英国桑德兰</span></figcaption>
+    <svg viewBox="0 0 840 430" role="img" aria-label="欧亚路线，从广东中山到英国桑德兰，再到香港">
       <image href="assets/journey-map.svg" width="840" height="430"/>
-      <defs><marker id="direction" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffad80"/></marker></defs>
-      <g fill="none" stroke="#ffad80" stroke-width="2.8" stroke-dasharray="6 5">
-        <path class="leg outward" d="M677 337 Q412 -25 107 113" marker-end="url(#direction)"/>
-        <path class="leg returning" d="M103 120 Q360 316 676 339" marker-end="url(#direction)"/>
+      
+      <g fill="none" stroke="#ffad80" stroke-width="2.8" fill-opacity="0">
+        <path class="leg outward" d="M677 337 Q412 -25 107 113" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path class="leg returning" d="M103 120 Q360 316 676 339" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
       </g>
       <g class="map-pins" fill="#ffb489" stroke="#252524" stroke-width="2">
         <circle cx="677" cy="337" r="4"/><circle cx="103" cy="116" r="5"/><circle cx="681" cy="339" r="4"/>
       </g>
       <g stroke="#f2e3d8" fill="none"><path d="M677 337l-32 27h-16"/><path d="M681 339l21 -27h16"/><path d="M103 116l-14 -26"/></g>
-      <g class="map-label"><text x="64" y="82">桑得兰</text><text x="622" y="374" text-anchor="end">广东中山</text><text x="721" y="316">香港</text></g>
+      <g class="map-label"><text x="64" y="82">桑德兰</text><text x="622" y="374" text-anchor="end">广东中山</text><text x="721" y="316">香港</text></g>
     </svg>
-    <p class="journey-route">广东中山 → 英国桑得兰 → 香港</p>
+    <p class="journey-route">广东中山 → 英国桑德兰 → 香港</p>
   </figure>
 </div>
-<div id="timeline"></div></section>
+</div><div id="timeline"></div></section>
 <section id="contact" hidden><h2>联系我</h2><p id="contact-note"></p><a id="email"></a> <button type="button" id="copy">复制邮箱</button><p role="status" id="copy-status"></p></section>
 </main>
 <script type="module">
-import { portfolio } from './data.js';
+import { portfolio } from './data.js?v=sunderland';
 const links = [...document.querySelectorAll('.studio-header nav a')];
 function showSection() {
   const active = links.find(link => link.hash === location.hash) || links[0];
@@ -115,16 +115,39 @@ document.querySelector('#copy').addEventListener('click', async () => {
   }
 });
 const years = [...document.querySelectorAll('.journey-years button')];
-for (const button of years) {
-  button.addEventListener('click', () => {
-    const year = Number(button.dataset.year);
-    const stop = year < 2025 ? 0 : year === 2025 ? 1 : 2;
-    document.querySelector('.journey-atlas').dataset.stop = stop;
-    document.querySelector('#journey-year').textContent = year;
-    document.querySelector('#journey-city').textContent = ['广东中山 · 路线起点', '英国桑得兰', '香港'][stop];
-    for (const other of years) other.setAttribute('aria-pressed', String(other === button));
-  });
+const track = document.querySelector('.journey-scroll');
+const map = track.querySelector('.journey');
+const outward = map.querySelector('.outward');
+const returning = map.querySelector('.returning');
+const clamp = value => Math.max(0, Math.min(1, value));
+function journeyRange() {
+  return {
+    start: track.getBoundingClientRect().top + window.scrollY,
+    distance: Math.max(1, track.offsetHeight - map.offsetHeight),
+  };
 }
+function updateJourney() {
+  if (!track.offsetHeight) return;
+  const { start, distance } = journeyRange();
+  const progress = clamp((window.scrollY - start) / distance);
+  const index = Math.min(4, Math.floor(progress * 5));
+  outward.style.strokeDashoffset = 1 - clamp(progress * 5);
+  returning.style.strokeDashoffset = 1 - clamp((progress - .8) * 5);
+  const city = index === 0 ? '中山出发 · 赴英国桑德兰'
+    : index < 4 ? '英国桑德兰 · 本科' : '桑德兰毕业 · 赴香港读研';
+  document.querySelector('#journey-year').textContent = years[index].dataset.year;
+  const caption = document.querySelector('#journey-city');
+  if (caption.textContent !== city) caption.textContent = city;
+  years.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+}
+years.forEach((button, index) => button.addEventListener('click', () => {
+  const { start, distance } = journeyRange();
+  window.scrollTo(0, Math.ceil(start + distance * (index === 4 ? 1 : index / 5)));
+}));
+window.addEventListener('scroll', updateJourney, { passive: true });
+window.addEventListener('resize', updateJourney);
+window.addEventListener('hashchange', updateJourney);
+updateJourney();
 for (const item of portfolio.experience) {
   const row = document.createElement('article');
   for (const [tag, value] of [['small',item.period],['h3',item.role],['p',item.company],['p',item.detail]]) {
