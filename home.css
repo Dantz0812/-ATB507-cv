@@ -15,7 +15,7 @@ a:hover,button:hover {color:#ffac75}
 .pass:active {cursor:grabbing}
 .slot {justify-self:center;width:44px;height:8px;border-radius:5px;background:#34352f;box-shadow:inset 0 2px 2px #121210}
 .pass small {margin-top:19px;font:11px monospace;letter-spacing:.13em}
-.pass b {font:bold italic clamp(76px,10vw,122px)/1 Georgia,serif;letter-spacing:-.12em;color:#ff6b38}
+.pass b {font:bold italic clamp(44px,6.2vw,68px)/1 Georgia,serif;letter-spacing:-.065em;color:#ff6b38}
 .pass h1 {margin:6px 0 12px;font-size:30px}
 .pass span {border-top:1px solid #565656;width:100%;padding-top:10px;font-size:13px}
 #replay {position:absolute;bottom:24px;right:5vw;color:#ddd;background:#262723;border:1px solid #53554e;padding:10px 15px;border-radius:22px;cursor:pointer}
