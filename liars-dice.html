@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="liars-dice.css?v=2" />
   <link rel="stylesheet" href="page-motion.css">
-  <link rel="stylesheet" href="work-detail.css">
+  <link rel="stylesheet" href="work-detail.css?v=notes1">
 </head>
   <body class="dice-page work-detail" id="top">
 <canvas aria-hidden="true" class="page-dots stage-dots"></canvas>
@@ -78,6 +78,17 @@
             <p>别人叫点后可以开盅或劈盅。开盅后，如果实际数量达到叫的数量，叫点者赢，否则挑战者赢。劈盅后，叫点者可以开盅或反劈。输家分别记 0.5、1 或 2 杯，并在下一轮先叫。</p>
           </details>
         </div>
+      </section>
+
+      <section class="project-notes" aria-labelledby="dice-notes">
+        <h2 id="dice-notes">作品说明</h2>
+        <p>《大话骰》是一款以围桌猜骰为核心的网页游戏。玩家可以在大排档、KTV、酒吧等场景里选一个座位，与电脑对手进行三至五人对局。每人只有自己的五颗骰子可看，桌上的叫点却对所有人公开。玩家需要根据手中点数和对手的叫法，判断是继续加叫，还是开盅验证。作品保留了围桌时最有张力的几个动作：摇骰、偷看、叫点和揭盅，并用骰盅造型、饮品及夜间灯光表现不同场所的气氛。开盅后，全桌骰子一起翻出，符合叫点的骰子高亮，让玩家能看清输赢如何产生，也能从上一轮的判断中学会下一轮怎么叫。</p>
+        <h3>设计过程</h3>
+        <ol>
+          <li><strong>观察与设计问题</strong> · 围桌猜骰的趣味来自信息不对称。网页需要把私骰、公开叫点和当前轮次放在各自清楚的位置，方便第一次玩的访客跟上对局。</li>
+          <li><strong>交互流程</strong> · 选场景与人数 → 摇骰 → 点自己的骰盅看私骰 → 叫点或挑战 → 揭骰结算 → 下一轮。结算时用相同的高亮标识所有计入叫点的骰子。</li>
+          <li><strong>关键参数与适配</strong> · 支持 3–5 人，每人 5 颗骰子。1 点起初可百搭，叫过 1 点后只算自身。窄屏重新排布座位和操作区，让玩家能同时看见状态提示与操作按钮。</li>
+        </ol>
       </section>
 
       <section class="dice-scenes" id="scenes" aria-labelledby="scenes-title">

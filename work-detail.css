@@ -90,3 +90,31 @@
     background-image: linear-gradient(to bottom, #202020cc, transparent 32%, transparent 66%, #202020ef), var(--table-still);
   }
 }
+
+.project-notes {
+  margin: clamp(36px, 6vw, 80px) 0;
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.project-notes h2,
+.project-notes h3 {
+  margin: 0 0 14px;
+  color: var(--foreground);
+  font: 700 clamp(1.25rem, 3vw, 1.85rem)/1.35 system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+.project-notes h3 { margin-top: 30px; }
+.project-notes p, .project-notes ol {
+  max-width: 46em;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.project-notes ol { padding-left: 1.5em; }
+.project-notes li + li { margin-top: 10px; }
+.project-notes strong { color: var(--gold); }
