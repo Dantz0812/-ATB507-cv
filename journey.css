@@ -1,0 +1,22 @@
+.journey {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(10px,3vw,40px);margin-bottom:36px}
+.journey-years {display:grid;border-left:1px solid #605347}
+.studio .journey-years button {border:0;border-radius:0;background:transparent;color:#aaa69f;text-align:left;font:bold clamp(17px,3vw,34px)/1.15 system-ui;padding:8px 12px}
+.studio .journey-years button[aria-pressed=true] {color:#ffb489;box-shadow:inset 3px 0 #ffb489}
+.journey-atlas {margin:0;overflow:hidden;background:#272826;border:1px solid #55504a;border-radius:12px}
+.journey-atlas figcaption {display:flex;align-items:baseline;gap:12px;padding:16px 18px 0}
+.journey-atlas strong {font:700 clamp(28px,5vw,58px)/1 system-ui;letter-spacing:-.06em}
+.journey-atlas figcaption span,.journey-route {font-size:13px;color:#d9c7ba}
+.journey-atlas svg {display:block;width:100%;height:auto}
+.map-label {fill:#fff4e9;font:600 22px system-ui;paint-order:stroke;stroke:#272826;stroke-width:5px;stroke-linejoin:round}
+.journey-route {margin:0;padding:10px 16px;border-top:1px solid #494640}
+.leg {transition:opacity .35s}
+[data-stop="0"] .leg,[data-stop="1"] .returning {opacity:.18}
+@media(max-width:600px){
+  .journey {gap:6px}
+  .studio .journey-years button {font-size:16px;padding:7px 5px}
+  .journey-atlas figcaption {padding:10px 8px 0;gap:6px}
+  .journey-atlas figcaption span,.journey-route {font-size:11px}
+  .journey-route {padding:6px}
+  .map-label {font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){.leg {transition:none}}
