@@ -1,23 +1,23 @@
 * {box-sizing:border-box}
-body {margin:0;background:#1b1c1a;color:#edece5;font:16px/1.5 system-ui,sans-serif}
+body {margin:0;background:#202020;color:#edece5;font:16px/1.5 system-ui,sans-serif}
 a {color:inherit;text-decoration:none}
 header {position:absolute;inset:0 0 auto;z-index:2;padding:24px 5vw;display:flex;align-items:center;justify-content:space-between}
 header>a {font-weight:800;font-size:22px}
 header span {color:#a5a69e;font-weight:400}
 nav {display:flex;gap:24px;font-size:14px}
 a:hover,button:hover {color:#ffac75}
-.stage {height:max(580px,100svh);position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#373832,#1b1c1a 67%)}
-.pendulum {position:absolute;top:-8px;left:50%;width:clamp(188px,23vw,258px);transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate}
-@keyframes swing {from {transform:translateX(-50%) rotate(-5deg)} to {transform:translateX(-50%) rotate(5deg)}}
-.strap {width:16px;height:clamp(155px,30svh,320px);margin:auto;background:repeating-linear-gradient(42deg,#975736 0 2px,#cf8752 2px 4px);border-inline:2px solid #8d5434}
+.stage {height:max(580px,100svh);position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#292929,#202020 70%)}
+.pendulum {position:absolute;top:-8px;left:50%;width:clamp(188px,23vw,258px);transform-origin:50% 0;transform:translateX(-50%) rotate(var(--angle,0rad))}
+.strap {width:16px;height:clamp(155px,30svh,320px);margin:auto;background:repeating-linear-gradient(42deg,#292929 0 2px,#515151 2px 4px);border-inline:2px solid #636363}
 .clip {position:relative;z-index:1;margin:-6px auto -16px;width:18px;height:36px;border:4px solid #c7c5b5;border-radius:9px;box-shadow:inset 1px 1px 2px black,1px 2px 2px #35322c}
-.pass {display:grid;justify-items:start;padding:18px 24px 22px;border-radius:14px;color:#201e19;background:repeating-linear-gradient(116deg,transparent 0 5px,#56493009 6px),linear-gradient(130deg,#f5eeda,#daceb1);box-shadow:2px 3px 0 #9e957e,14px 22px 32px #0006}
-.pass:hover {color:#452519}
+.pass {display:grid;justify-items:start;padding:18px 24px 22px;border-radius:14px;color:#f4f3ef;background:linear-gradient(125deg,#414141,#262626 56%,#303030);border:1px solid #555;box-shadow:1px 2px 0 #151515,12px 20px 32px #0005;touch-action:none;user-select:none;cursor:grab}
+.pass:hover {color:white}
+.pass:active {cursor:grabbing}
 .slot {justify-self:center;width:44px;height:8px;border-radius:5px;background:#34352f;box-shadow:inset 0 2px 2px #121210}
 .pass small {margin-top:19px;font:11px monospace;letter-spacing:.13em}
-.pass b {font:bold italic clamp(76px,10vw,122px)/1 Georgia,serif;letter-spacing:-.12em;color:#b54d25}
+.pass b {font:bold italic clamp(76px,10vw,122px)/1 Georgia,serif;letter-spacing:-.12em;color:#ff6b38}
 .pass h1 {margin:6px 0 12px;font-size:30px}
-.pass span {border-top:1px solid #827967;width:100%;padding-top:10px;font-size:13px}
+.pass span {border-top:1px solid #565656;width:100%;padding-top:10px;font-size:13px}
 #replay {position:absolute;bottom:24px;right:5vw;color:#ddd;background:#262723;border:1px solid #53554e;padding:10px 15px;border-radius:22px;cursor:pointer}
 #burn-intro {position:fixed;z-index:10;inset:0;width:100%;height:100%;pointer-events:none}
 #work,#experience {max-width:1040px;margin:auto;padding:64px 6vw}
@@ -26,4 +26,3 @@ h2 {font-size:clamp(30px,5vw,54px);margin:0 0 24px}
 #work a {display:flex;justify-content:space-between;align-items:center;font-size:24px}
 #work span,article small,article p {font-size:14px;color:#bbbcb2}
 article h3,article p {margin:4px 0}
-@media(prefers-reduced-motion:reduce){.pendulum {animation:none;transform:translateX(-50%)}}
