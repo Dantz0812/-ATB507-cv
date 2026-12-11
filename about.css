@@ -1,0 +1,47 @@
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(160px, .8fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 80px);
+}
+.portrait {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 4px 30px 4px 4px;
+  background: linear-gradient(130deg,#ada89b,#797970 54%,#535653);
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.08);
+}
+.portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(#15161055 .6px,transparent 1px) 0 0 / 3px 3px;
+}
+.file-tabs { display: flex; gap: 6px; border-bottom: 1px solid #55534f; }
+.file-tabs button { border-radius: 8px 8px 0 0; border-bottom: 0; }
+.file-tabs button[aria-selected="true"] { background: #c5bdad; color: #24221d; }
+.profile-file [role="tabpanel"] { padding: 16px 3px; min-height: 170px; }
+.profile-file h3 { font-size: 1.1rem; }
+.profile-file dt { color: #ffc39d; }
+.profile-file dd { margin: 2px 0 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-file [role="tabpanel"]:not([hidden]) { animation: open-file .36s ease-out both; }
+  .file-tabs button:active { transform: translateY(2px) scale(.97); }
+}
+@keyframes open-file {
+  from { opacity: 0; transform: translateY(10px) rotate(-.7deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 640px) {
+  .profile-layout { grid-template-columns: 1fr; gap: 22px; }
+  .portrait { width: min(55vw,230px); }
+}

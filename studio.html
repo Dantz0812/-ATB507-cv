@@ -4,6 +4,7 @@
 <title>关于 · 张子艺</title>
 <link rel="stylesheet" href="home.css?v=studio4">
 <link rel="stylesheet" href="page-motion.css?v=about3">
+<link rel="stylesheet" href="about.css">
 </head><body>
 <canvas aria-hidden="true" class="page-dots stage-dots"></canvas>
 <header class="studio-header">
@@ -13,7 +14,22 @@
   </nav>
 </header>
 <main class="studio">
-<section id="about"><h2>张子艺</h2><p>香港岭南大学 ATB 课程研究生</p><p id="intro"></p><p id="about-copy"></p></section>
+<section id="about">
+  <div class="profile-layout">
+    <figure class="portrait"><img src="assets/portrait.jpg" alt="张子艺的个人照片" width="1280" height="1642"></figure>
+    <div class="profile-file">
+      <h2>张子艺</h2>
+      <div class="file-tabs" role="tablist" aria-label="关于张子艺">
+        <button role="tab" id="bio-tab" aria-controls="bio" aria-selected="true">个人档案</button>
+        <button role="tab" id="ideas-tab" aria-controls="ideas" aria-selected="false" tabindex="-1">创作理念</button>
+        <button role="tab" id="skills-tab" aria-controls="abilities" aria-selected="false" tabindex="-1">技能</button>
+      </div>
+      <div id="bio" role="tabpanel" aria-labelledby="bio-tab" tabindex="0"><h3>香港岭南大学 ATB 课程研究生</h3><p id="intro"></p></div>
+      <div id="ideas" role="tabpanel" aria-labelledby="ideas-tab" tabindex="0" hidden><p id="about-copy"></p></div>
+      <div id="abilities" role="tabpanel" aria-labelledby="skills-tab" tabindex="0" hidden><dl></dl></div>
+    </div>
+  </div>
+</section>
 <section id="work" hidden><h2>作品</h2><a href="liars-dice.html">大话骰 <span>进入游戏 ↗</span></a><a href="3d.html">Suga 3D <span>查看模型 ↗</span></a></section>
 <section id="experience" hidden><h2>个人经历</h2><div id="timeline"></div></section>
 <section id="contact" hidden><h2>联系我</h2><p id="contact-note"></p><a id="email"></a> <button type="button" id="copy">复制邮箱</button><p role="status" id="copy-status"></p></section>
@@ -34,6 +50,32 @@ function showSection() {
 }
 window.addEventListener('hashchange', showSection);
 showSection();
+const tabs = [...document.querySelectorAll('.file-tabs button')];
+function activateTab(active) {
+  for (const tab of tabs) {
+    const selected = tab === active;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => activateTab(tab));
+  tab.addEventListener('keydown', event => {
+    const next = { ArrowRight: (index + 1) % 3, ArrowLeft: (index + 2) % 3, Home: 0, End: 2 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].focus();
+    activateTab(tabs[next]);
+  });
+});
+for (const skill of portfolio.skills) {
+  const term = document.createElement('dt');
+  const description = document.createElement('dd');
+  term.textContent = skill.label;
+  description.textContent = skill.items;
+  document.querySelector('#abilities dl').append(term, description);
+}
 const { profile } = portfolio;
 document.querySelector('#intro').textContent = profile.intro;
 document.querySelector('#about-copy').textContent = portfolio.about;
