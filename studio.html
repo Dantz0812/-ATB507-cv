@@ -41,14 +41,17 @@
       <image href="assets/journey-map.svg" width="840" height="430"/>
       
       <g fill="none" stroke="#ffad80" stroke-width="2.8" fill-opacity="0">
-        <path class="leg outward" d="M677 337 Q412 -25 107 113" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-        <path class="leg returning" d="M103 120 Q360 316 676 339" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path class="leg outward" d="M677 337 Q412 -25 103 116" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path class="leg returning" d="M103 116 Q360 316 681 339" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
       </g>
       <g class="map-pins" fill="#ffb489" stroke="#252524" stroke-width="2">
         <circle cx="677" cy="337" r="4"/><circle cx="103" cy="116" r="5"/><circle cx="681" cy="339" r="4"/>
       </g>
       <g stroke="#f2e3d8" fill="none"><path d="M677 337l-32 27h-16"/><path d="M681 339l21 -27h16"/><path d="M103 116l-14 -26"/></g>
       <g class="map-label"><text x="64" y="82">桑德兰</text><text x="622" y="374" text-anchor="end">广东中山</text><text x="721" y="316">香港</text></g>
+      <path id="journey-plane" aria-hidden="true" transform="translate(677 337) rotate(-126)"
+        fill="#ffcfaa" stroke="#292521" stroke-width="1.4" stroke-linejoin="round"
+        d="M16 0 Q15 -2 9 -2 L4 -2 L-4 -13 L-7 -13 L-3 -2 L-10 -1.5 L-14 -6 L-16 -6 L-14 0 L-16 6 L-14 6 L-10 1.5 L-3 2 L-7 13 L-4 13 L4 2 L9 2 Q15 2 16 0Z"/>
     </svg>
     <p class="journey-route">广东中山 → 英国桑德兰 → 香港</p>
   </figure>
@@ -119,6 +122,16 @@ const track = document.querySelector('.journey-scroll');
 const map = track.querySelector('.journey');
 const outward = map.querySelector('.outward');
 const returning = map.querySelector('.returning');
+const plane = map.querySelector('#journey-plane');
+function positionPlane(path, fraction) {
+  const length = path.getTotalLength();
+  const distance = length * fraction;
+  const point = path.getPointAtLength(distance);
+  const before = path.getPointAtLength(Math.max(0, distance - 1));
+  const after = path.getPointAtLength(Math.min(length, distance + 1));
+  const heading = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
+  plane.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${heading})`);
+}
 const clamp = value => Math.max(0, Math.min(1, value));
 function journeyRange() {
   return {
@@ -131,8 +144,12 @@ function updateJourney() {
   const { start, distance } = journeyRange();
   const progress = clamp((window.scrollY - start) / distance);
   const index = Math.min(4, Math.floor(progress * 5));
-  outward.style.strokeDashoffset = 1 - clamp(progress * 5);
-  returning.style.strokeDashoffset = 1 - clamp((progress - .8) * 5);
+  const firstLeg = clamp(progress * 5);
+  const secondLeg = clamp((progress - .8) * 5);
+  outward.style.strokeDashoffset = 1 - firstLeg;
+  returning.style.strokeDashoffset = 1 - secondLeg;
+  if (secondLeg > 0) positionPlane(returning, secondLeg);
+  else positionPlane(outward, firstLeg);
   const city = index === 0 ? '中山出发 · 赴英国桑德兰'
     : index < 4 ? '英国桑德兰 · 本科' : '桑德兰毕业 · 赴香港读研';
   document.querySelector('#journey-year').textContent = years[index].dataset.year;
