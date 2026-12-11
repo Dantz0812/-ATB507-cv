@@ -1,14 +1,14 @@
 (() => {
   const canvas = document.getElementById('burn-intro');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches || (location.hash && location.hash !== '#top')) return;
-  if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+
+
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const duration = 2100;
-  const ignition = 180;
+  const duration = 3200;
+  const ignition = 450;
   const segments = 144;
   const sparks = [];
   let width;
@@ -134,13 +134,31 @@
     frame = requestAnimationFrame(draw);
   }
 
-  resize();
-  canvas.hidden = false;
-  window.addEventListener('resize', resize);
-  window.addEventListener('pointerdown', finish);
-  window.addEventListener('keydown', skipOnKey);
-  window.addEventListener('pagehide', finish);
-  motion.addEventListener('change', finish);
-  deadline = setTimeout(finish, duration + 450);
-  frame = requestAnimationFrame(draw);
+  function play() {
+    finish();
+    start = undefined;
+    sparks.length = 0;
+    resize();
+    canvas.hidden = false;
+    window.addEventListener('resize', resize);
+    window.addEventListener('keydown', skipOnKey);
+    window.addEventListener('pagehide', finish);
+    motion.addEventListener('change', finish);
+    deadline = setTimeout(finish, duration + 900);
+    frame = requestAnimationFrame(draw);
+  }
+
+  document.getElementById('replay').addEventListener('click', play);
+  if (!motion.matches && (!location.hash || location.hash === '#top')) {
+    resize();
+    canvas.hidden = false;
+    const whenVisible = () => {
+      if (document.hidden) {
+        document.addEventListener('visibilitychange', whenVisible, { once: true });
+      } else {
+        play();
+      }
+    };
+    window.addEventListener('load', whenVisible, { once: true });
+  }
 })();

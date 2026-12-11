@@ -1,96 +1,30 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="ATB507 的个人作品集，记录设计、产品与技术实践。" />
-    <title>ATB507 / Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="home.css" />
-  </head>
-  <body class="home-page">
-    <canvas id="burn-intro" aria-hidden="true" hidden></canvas>
-    <script src="burn-intro.js"></script>
-    <div class="site-shell">
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="回到首页"><span>CV</span><i>张子艺</i></a>
-        <nav class="main-nav" aria-label="主导航">
-          <a href="#work">作品</a>
-          <a href="#experience">经历</a>
-          <a href="#about">关于</a>
-          <a href="app.html">App</a>
-          <a href="liars-dice.html">大话骰</a>
-          <a href="3d.html">3D模型</a>
-        </nav>
-        <a class="header-contact" href="mailto:hello@atb507.com">联系我 <span>↗</span></a>
-        <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">☰</button>
-      </header>
-
-      <main id="top">
-        <section class="hero section-grid" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <p class="eyebrow" id="hero-eyebrow"></p>
-            <h1 id="hero-title"></h1>
-            <p class="hero-intro" id="hero-intro"></p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#work">查看作品 <span>↓</span></a>
-              <a class="button button-quiet" id="hero-email" href="mailto:hello@atb507.com">hello@atb507.com <span>↗</span></a>
-            </div>
-          </div>
-          <div class="hero-visual" aria-label="个人简介摘要">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="hero-signal"><span>可用性</span><strong>NOW</strong></div>
-            <div class="hero-card hero-card-main"><span class="card-label">CURRENTLY</span><strong id="hero-currently"></strong><span class="card-arrow">↗</span></div>
-            <div class="hero-card hero-card-meta"><span class="card-label">BASE</span><strong id="hero-location"></strong></div>
-            <div class="hero-sticker"><span>DESIGN</span><span>WITH</span><em>intent</em></div>
-          </div>
-        </section>
-
-        <section class="ticker" aria-label="工作关键词">
-          <div id="ticker-content"></div>
-        </section>
-
-        <section class="palmo-strip" aria-label="品牌动效展示">
-          <div class="palmo-strip__track">
-            <span>crafted</span>
-            <span>earthy</span>
-            <span>curated</span>
-            <span>natural</span>
-            <span>crafted</span>
-            <span>earthy</span>
-            <span>curated</span>
-            <span>natural</span>
-          </div>
-        </section>
-
-        <section class="content-section" id="work" aria-labelledby="work-title">
-          <div class="section-heading"><div><p class="eyebrow">01 / selected work</p><h2 id="work-title">把复杂的事，<br /><em>做得清楚。</em></h2></div><p class="section-note">一些关于产品、系统和人与人之间<br />如何更好协作的实验。</p></div>
-          <div class="filter-row" id="filters" role="tablist" aria-label="作品筛选"></div>
-          <div class="project-grid" id="projects"></div>
-        </section>
-
-        <section class="content-section experience-section" id="experience" aria-labelledby="experience-title">
-          <div class="section-heading"><div><p class="eyebrow">02 / experience</p><h2 id="experience-title">一路在<br /><em>学习成为。</em></h2></div><p class="section-note">不同时间、不同阶段，<br />始终拥有一颗创造的心</p></div>
-          <div class="timeline" id="experience-list"></div>
-        </section>
-
-        <section class="content-section about-section" id="about" aria-labelledby="about-title">
-          <div class="about-grid"><div><p class="eyebrow">03 / beyond the cv</p><h2 id="about-title">学习之外，<br /><em>也要保持好奇。</em></h2></div><div class="about-copy" id="about-copy"></div></div>
-          <div class="skill-grid" id="skills"></div>
-        </section>
-
-        <section class="contact-section" id="contact" aria-labelledby="contact-title">
-          <p class="eyebrow">04 / say hello</p><h2 id="contact-title">有个想法？<br /><em>聊聊看。</em></h2>
-          <div class="contact-footer"><p id="contact-note"></p><a class="button button-primary" id="contact-email" href="mailto:hello@atb507.com">发一封邮件 <span>↗</span></a></div>
-        </section>
-      </main>
-
-      <footer class="site-footer"><span>© <span id="year"></span> ATB507</span><span>Designed & built with curiosity</span><a href="#top">回到顶部 ↑</a></footer>
-    </div>
-    <script type="module" src="app.js"></script>
-  </body>
-</html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>张子艺 · Portfolio</title>
+<link rel="stylesheet" href="home.css?v=tag1">
+</head><body>
+<canvas id="burn-intro" hidden aria-hidden="true"></canvas>
+<header id="top"><a href="#top">ZY<span> / Studio</span></a><nav><a href="#work">作品</a><a href="#experience">个人经历</a></nav></header>
+<main>
+<section class="stage" aria-label="张子艺的作品集">
+<div class="pendulum"><div class="strap"></div><div class="clip"></div>
+<a class="pass" href="#work" aria-label="张子艺，浏览作品"><i class="slot"></i><small>ATB507 / PORTFOLIO</small><b aria-hidden="true">ZY</b><h1>张子艺</h1><span>浏览作品 ↘</span></a></div>
+<button id="replay" type="button">↻ 重播开场</button>
+</section>
+<section id="work"><h2>作品</h2><a href="liars-dice.html">大话骰 <span>进入游戏 ↗</span></a><a href="3d.html">Suga 3D <span>查看模型 ↗</span></a><a href="app.html">App <span>查看项目 ↗</span></a></section>
+<section id="experience"><h2>个人经历</h2><div id="timeline"></div></section>
+</main>
+<script src="burn-intro.js?v=tag1"></script>
+<script type="module">
+import { portfolio } from './data.js';
+for (const item of portfolio.experience) {
+  const row = document.createElement('article');
+  for (const [tag, value] of [['small',item.period],['h3',item.role],['p',item.company],['p',item.detail]]) {
+    const el = document.createElement(tag);
+    el.textContent = value;
+    row.append(el);
+  }
+  document.querySelector('#timeline').append(row);
+}
+</script></body></html>
