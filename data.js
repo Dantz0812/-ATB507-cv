@@ -6,7 +6,7 @@ export const portfolio = {
     intro: '我在设计、产品与技术的交叉处工作。喜欢从混乱的问题里找到秩序，也喜欢把秩序做得有一点惊喜。',
     currently: '独立工作中 · 开放合作',
     location: 'Shanghai / CN',
-    email: 'hello@zhangziyi.com',
+    email: 'dantz0812@outlook.com',
     contactNote: '无论是一个尚在纸面上的想法，还是一个需要重新梳理的产品，都欢迎来聊。',
     ticker: ['产品思维', '体验设计', '视觉系统', '原型开发', '长期主义'],
   },
