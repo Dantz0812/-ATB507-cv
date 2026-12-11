@@ -7,8 +7,10 @@
     <title>大话骰 / ATB507</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="liars-dice.css?v=2" />
-  </head>
+  <link rel="stylesheet" href="page-motion.css">
+</head>
   <body class="dice-page" id="top">
+<canvas aria-hidden="true" class="page-dots stage-dots"></canvas>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="回到首页"><span>CV</span><i>张子艺</i></a>
       <a class="dice-link" href="studio.html#work">← 返回作品集</a>
@@ -90,5 +92,6 @@
     </main>
     <footer class="site-footer"><span>ATB507 / 张子艺</span><a class="dice-link" href="#top">回到顶部 ↑</a></footer>
     <script type="module" src="liars-dice-game.js?v=2"></script>
-  </body>
+  <script src="stage-dots.js?v=site2"></script>
+</body>
 </html>

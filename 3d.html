@@ -31,8 +31,10 @@
         .model-caption p { margin-top: 20px; text-align: left; }
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="page-motion.css">
+</head>
   <body>
+<canvas aria-hidden="true" class="page-dots stage-dots"></canvas>
     <div class="site-shell">
       <header class="site-header">
         <a class="brand" href="index.html#top" aria-label="回到首页"><span>CV</span><i>张子艺</i></a>
@@ -83,5 +85,6 @@
       });
       nav.addEventListener('click', () => document.body.classList.remove('menu-open'));
     </script>
-  </body>
+  <script src="stage-dots.js?v=site2"></script>
+</body>
 </html>

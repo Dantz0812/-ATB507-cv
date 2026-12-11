@@ -3,7 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>关于 · 张子艺</title>
 <link rel="stylesheet" href="home.css?v=studio4">
+<link rel="stylesheet" href="page-motion.css">
 </head><body>
+<canvas aria-hidden="true" class="page-dots stage-dots"></canvas>
 <header class="studio-header">
   <a href="index.html" aria-label="返回吊牌首页">ZY <span id="location">/ 关于</span></a>
   <nav aria-label="内容导航">
@@ -57,4 +59,5 @@ for (const item of portfolio.experience) {
   }
   document.querySelector('#timeline').append(row);
 }
-</script></body></html>
+</script><script src="stage-dots.js?v=site2"></script>
+</body></html>

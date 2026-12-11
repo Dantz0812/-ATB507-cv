@@ -34,8 +34,10 @@
       .app-module p { max-width: 270px; margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.65; }
       @media (max-width: 760px) { .app-page { padding: 70px 0 100px; }.app-hero { grid-template-columns: 1fr; gap: 55px; }.app-mark { max-width: 390px; }.app-modules { grid-template-columns: 1fr; gap: 35px; margin-top: 75px; } }
     </style>
-  </head>
+  <link rel="stylesheet" href="page-motion.css">
+</head>
   <body>
+<canvas aria-hidden="true" class="page-dots stage-dots"></canvas>
     <div class="site-shell">
       <header class="site-header">
         <a class="brand" href="index.html#top" aria-label="回到首页"><span>CV</span><i>张子艺</i></a>
@@ -72,5 +74,6 @@
       <footer class="site-footer"><span>© <span id="year"></span> ATB507</span><span>Designed & built with curiosity</span><a href="#top">回到顶部 ↑</a></footer>
     </div>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  </body>
+  <script src="stage-dots.js?v=site2"></script>
+</body>
 </html>
